@@ -182,7 +182,7 @@ const SEARCH_DATABASE = [
   {
     id: 'event-expand-north-star',
     title: 'Expand North Star 2026 — GITEX Global',
-    description: 'MorseBridge is Ecosystem Partner at Expand North Star 2026 (8–10 Dec 2026, Dubai Exhibition Centre, Expo City). Get Involved https://tinyurl.com/MorseBridge — See you at Expand North Star!',
+    description: 'MorseBridge is Ecosystem Partner at Expand North Star 2026 (8–10 Dec 2026, Dubai Exhibition Centre, Expo City). Get Involved https://visit.gitex.com/?utm_medium=Referral&utm_campaign=ens2026_visprom_ecosystempartner&utm_source=morsebridge&sub_event=NSTAR — See you at Expand North Star!',
     category: 'Events',
     badge: '8–10 Dec',
     icon: Calendar,
