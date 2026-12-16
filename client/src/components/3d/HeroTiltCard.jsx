@@ -1,7 +1,10 @@
 import React, { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { usePrefersReducedMotion, useIsMobile } from '../../hooks/useMediaQuery';
+
+const MotionLink = motion.create ? motion.create(Link) : motion(Link);
 
 const ACCENTS = {
   violet: {
@@ -88,8 +91,8 @@ export default function HeroTiltCard({
   }
 
   return (
-    <motion.a
-      href={href}
+    <MotionLink
+      to={href}
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseEnter={handleEnter}
@@ -294,6 +297,6 @@ export default function HeroTiltCard({
           </div>
         </div>
       </motion.div>
-    </motion.a>
+    </MotionLink>
   );
 }

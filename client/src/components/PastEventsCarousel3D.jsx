@@ -24,6 +24,8 @@ export default function PastEventsCarousel3D() {
   const [modalVideo, setModalVideo] = useState(null);
   const [isAutoplay, setIsAutoplay] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
+  const [isInView, setIsInView] = useState(false);
+  const sectionRef = useRef(null);
 
   const categories = ['All', 'Workshops', 'Startup Fundraising', 'Community'];
 
@@ -88,8 +90,29 @@ export default function PastEventsCarousel3D() {
     }
   };
 
-  // Load YouTube IFrame API script for player lifecycle
+  // Defer heavy YouTube embeds & API script until carousel approaches viewport
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Load YouTube IFrame API script only when carousel is near viewport or modal opens
+  useEffect(() => {
+    if (!isInView && !modalVideo) return;
     if (!window.YT) {
       const tag = document.createElement('script');
       tag.src = 'https://www.youtube.com/iframe_api';
@@ -100,7 +123,7 @@ export default function PastEventsCarousel3D() {
         document.head.appendChild(tag);
       }
     }
-  }, []);
+  }, [isInView, modalVideo]);
 
   // Listen for YouTube video ENDED events via postMessage
   useEffect(() => {
@@ -150,6 +173,7 @@ export default function PastEventsCarousel3D() {
 
   return (
     <section
+      ref={sectionRef}
       className="section"
       style={{
         position: 'relative',
@@ -512,7 +536,7 @@ export default function PastEventsCarousel3D() {
                       padding: isCenter && isAutoplay ? 0 : 20,
                     }}
                   >
-                    {isCenter && isAutoplay ? (
+                    {isCenter && isAutoplay && isInView ? (
                       /* ====================================================
                          1. AUTOMATICALLY PLAYING LIVE VIDEO (PREVIEWING ON SITE)
                          ==================================================== */
@@ -787,6 +811,7 @@ export default function PastEventsCarousel3D() {
                             whileTap={{ scale: 0.92 }}
                             onClick={(e) => {
                               e.stopPropagation();
+                              setIsInView(true);
                               setIsAutoplay(true);
                             }}
                             style={{

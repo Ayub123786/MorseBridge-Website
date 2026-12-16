@@ -36,6 +36,27 @@ export default function CommentsCarousel3D() {
   const [isAutoplay, setIsAutoplay] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const categories = ['All', 'Founders', 'Investors', 'Bootcamp'];
 
@@ -148,6 +169,7 @@ export default function CommentsCarousel3D() {
 
   return (
     <section
+      ref={sectionRef}
       className="section"
       style={{
         position: 'relative',
@@ -583,7 +605,7 @@ export default function CommentsCarousel3D() {
                       padding: isCenter && isAutoplay ? 0 : 20,
                     }}
                   >
-                    {isCenter && isAutoplay ? (
+                    {isCenter && isAutoplay && isInView ? (
                       /* ====================================================
                          1. AUTOMATICALLY PLAYING LIVE PREVIEW
                          ==================================================== */
@@ -811,6 +833,7 @@ export default function CommentsCarousel3D() {
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
+                                setIsInView(true);
                                 setIsAutoplay(true);
                               }}
                               style={{

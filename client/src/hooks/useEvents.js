@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useCachedFeed } from './useCachedFeed';
 
 const FALLBACK_EVENTS = [
   {
@@ -98,44 +98,19 @@ const FALLBACK_EVENTS = [
   },
 ];
 
-import { API_BASE } from '../config/api';
+const mergeEventImages = (data) =>
+  data.map((ev, i) => ({
+    ...ev,
+    image: ev.image || (FALLBACK_EVENTS[i] && FALLBACK_EVENTS[i].image) || '/assets/events/bootcamp.jpg',
+  }));
 
 export function useEvents() {
-  const [events, setEvents] = useState(FALLBACK_EVENTS);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    let isMounted = true;
-    fetch(`${API_BASE}/api/events`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-        return res.json();
-      })
-      .then((data) => {
-        if (isMounted && Array.isArray(data) && data.length > 0) {
-          // Merge images from FALLBACK_EVENTS if backend lacks image property
-          const merged = data.map((ev, i) => ({
-            ...ev,
-            image: ev.image || (FALLBACK_EVENTS[i] && FALLBACK_EVENTS[i].image) || '/assets/events/bootcamp.jpg'
-          }));
-          setEvents(merged);
-          setError(null);
-        }
-      })
-      .catch((err) => {
-        if (isMounted) {
-          setError(err.message);
-        }
-      })
-      .finally(() => {
-        if (isMounted) setLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  const { data: events, loading, error } = useCachedFeed(
+    'mb_cache_events_v1',
+    '/api/events',
+    FALLBACK_EVENTS,
+    mergeEventImages
+  );
 
   return { events, loading, error };
 }

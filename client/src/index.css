@@ -1486,6 +1486,7 @@ button, input, textarea, select {
   gap: 28px;
   width: max-content;
   animation: marqueeLeft 42s linear infinite;
+  will-change: transform;
 }
 
 .marquee-track-reverse {
@@ -1493,6 +1494,7 @@ button, input, textarea, select {
   gap: 28px;
   width: max-content;
   animation: marqueeRight 42s linear infinite;
+  will-change: transform;
 }
 
 .marquee-container:hover .marquee-track,
@@ -2218,6 +2220,11 @@ html, body {
   gap: 64px;
   width: max-content;
   animation: logoMarqueeScroll 36s linear infinite;
+  will-change: transform;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 .logo-marquee-wrapper:hover .logo-marquee-track {

@@ -426,6 +426,16 @@ app.post('/api/auth/login', async (req, res) => {
 });
 
 // --- Public Endpoints (Blogs, Resources, Events, Podcasts) ---
+const cachePublicCatalog = (_req, res, next) => {
+  res.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
+  next();
+};
+
+app.use(
+  ['/api/blogs', '/api/resources', '/api/events', '/api/podcasts', '/api/partners', '/api/past-events', '/api/testimonials', '/api/pricing', '/api/faqs'],
+  cachePublicCatalog
+);
+
 app.get('/api/blogs', (req, res) => {
   const { category, search } = req.query;
   let results = [...db.blogs];

@@ -8,15 +8,17 @@
     <title>Morsebridge</title>
     <meta name="description" content="Morsebridge - Connecting visionary founders with strategic capital, institutional advisory, and premier deal flow." />
     
-    <!-- Proxima Nova Local Typography Preloads -->
+    <!-- Hero & Proxima Nova Preloads -->
+    <link rel="preload" href="/Mb-website-hero.webp" as="image" type="image/webp" fetchpriority="high">
     <link rel="preload" href="/fonts/proxima-nova/proxima-nova-regular.otf" as="font" type="font/otf" crossorigin>
     <link rel="preload" href="/fonts/proxima-nova/proxima-nova-bold.otf" as="font" type="font/otf" crossorigin>
     <link rel="preload" href="/fonts/proxima-nova/proxima-nova-semibold.otf" as="font" type="font/otf" crossorigin>
 
-    <!-- Google Fonts Fallbacks -->
+    <!-- Non-Blocking Google Fonts Fallback -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet"></noscript>
   </head>
   <body>
     <div id="root"></div>

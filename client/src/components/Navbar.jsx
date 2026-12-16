@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import MorsebridgeLogo from './MorsebridgeLogo';
-import SearchModal from './SearchModal';
+
+const SearchModal = lazy(() => import('./SearchModal'));
 
 import { Search, ArrowRight } from 'lucide-react';
 
@@ -522,8 +523,12 @@ export default function Navbar({ onOpenSignup }) {
         )}
       </AnimatePresence>
 
-      {/* Global Interactive Search Modal */}
-      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      {/* Global Interactive Search Modal (lazy-loaded on first open) */}
+      {isSearchOpen && (
+        <Suspense fallback={null}>
+          <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+        </Suspense>
+      )}
     </>
   );
 }

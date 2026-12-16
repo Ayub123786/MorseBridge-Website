@@ -40,10 +40,7 @@ import PastEventsCarousel3D from '../components/PastEventsCarousel3D';
 import CommentsCarousel3D from '../components/CommentsCarousel3D';
 
 // Dynamic API Hooks
-import { useEvents } from '../hooks/useEvents';
-import { usePodcasts } from '../hooks/usePodcasts';
 import { usePartners } from '../hooks/usePartners';
-import { useTestimonials } from '../hooks/useTestimonials';
 
 /* ── Investors Marquee Data (All 22 Investors from PDF & /assets/investors/) ── */
 const INVESTORS_LIST = [
@@ -265,10 +262,7 @@ const FOUNDERS_FEATURES = [
    HOMEPAGE MAIN COMPONENT (DARK SIGNAL TRANSMISSION THEME)
    ========================================================================== */
 export default function HomePage() {
-  const { events, loading: eventsLoading } = useEvents();
-  const { podcasts, loading: podcastsLoading } = usePodcasts();
   const { partners, loading: partnersLoading } = usePartners();
-  const { testimonials, loading: testimonialsLoading } = useTestimonials();
   const [heroHovered, setHeroHovered] = useState(false);
 
   return (
@@ -489,20 +483,24 @@ export default function HomePage() {
                 }}
               />
 
-              <img
-                src="/Mb-website-hero.png"
-                alt="MorseBridge Investor Summits, Founders & Team"
-                style={{
-                  position: 'relative',
-                  zIndex: 1,
-                  width: '100%',
-                  maxWidth: 740,
-                  height: 'auto',
-                  display: 'block',
-                  objectFit: 'contain',
-                  filter: 'drop-shadow(0 20px 42px rgba(0, 0, 0, 0.65))',
-                }}
-              />
+              <picture style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 740, display: 'block' }}>
+                <source srcSet="/Mb-website-hero.webp" type="image/webp" />
+                <img
+                  src="/Mb-website-hero.png"
+                  alt="MorseBridge Investor Summits, Founders & Team"
+                  width="1080"
+                  height="656"
+                  fetchPriority="high"
+                  decoding="async"
+                  style={{
+                    width: '100%',
+                    height: 'auto',
+                    display: 'block',
+                    objectFit: 'contain',
+                    filter: 'drop-shadow(0 20px 42px rgba(0, 0, 0, 0.65))',
+                  }}
+                />
+              </picture>
             </motion.div>
           </div>
 
@@ -556,6 +554,10 @@ export default function HomePage() {
             <img
               src="/assets/founder/ayub-founder.png"
               alt="Muhammad Ayub"
+              width="116"
+              height="116"
+              loading="lazy"
+              decoding="async"
               style={{
                 width: 116,
                 height: 116,

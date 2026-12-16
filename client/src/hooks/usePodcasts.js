@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useCachedFeed } from './useCachedFeed';
 
 const FALLBACK_PODCASTS = [
   {
@@ -93,39 +93,12 @@ const FALLBACK_PODCASTS = [
   },
 ];
 
-import { API_BASE } from '../config/api';
-
 export function usePodcasts() {
-  const [podcasts, setPodcasts] = useState(FALLBACK_PODCASTS);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    let isMounted = true;
-    fetch(`${API_BASE}/api/podcasts`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-        return res.json();
-      })
-      .then((data) => {
-        if (isMounted && Array.isArray(data) && data.length > 0) {
-          setPodcasts(data);
-          setError(null);
-        }
-      })
-      .catch((err) => {
-        if (isMounted) {
-          setError(err.message);
-        }
-      })
-      .finally(() => {
-        if (isMounted) setLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  const { data: podcasts, loading, error } = useCachedFeed(
+    'mb_cache_podcasts_v1',
+    '/api/podcasts',
+    FALLBACK_PODCASTS
+  );
 
   return { podcasts, loading, error };
 }

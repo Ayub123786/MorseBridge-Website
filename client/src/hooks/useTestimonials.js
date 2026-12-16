@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useCachedFeed } from './useCachedFeed';
 
 const FALLBACK_TESTIMONIALS = [
   {
@@ -86,48 +86,24 @@ const DEFAULT_METADATA = {
   8: { tag: 'B2B SAAS', category: 'Founders', speaker: 'Enterprise Builders' },
 };
 
-import { API_BASE } from '../config/api';
+const enrichTestimonials = (data) =>
+  data.map((item, idx) => {
+    const meta = DEFAULT_METADATA[item.id] || DEFAULT_METADATA[(idx % 8) + 1] || {};
+    return {
+      ...item,
+      tag: item.tag || meta.tag || 'COMMUNITY VOICE',
+      category: item.category || meta.category || 'Founders',
+      speaker: item.speaker || meta.speaker || 'Founder & Investor',
+    };
+  });
 
 export function useTestimonials() {
-  const [testimonials, setTestimonials] = useState(FALLBACK_TESTIMONIALS);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    let isMounted = true;
-    fetch(`${API_BASE}/api/testimonials`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-        return res.json();
-      })
-      .then((data) => {
-        if (isMounted && Array.isArray(data) && data.length > 0) {
-          const enriched = data.map((item, idx) => {
-            const meta = DEFAULT_METADATA[item.id] || DEFAULT_METADATA[(idx % 8) + 1] || {};
-            return {
-              ...item,
-              tag: item.tag || meta.tag || 'COMMUNITY VOICE',
-              category: item.category || meta.category || 'Founders',
-              speaker: item.speaker || meta.speaker || 'Founder & Investor',
-            };
-          });
-          setTestimonials(enriched);
-          setError(null);
-        }
-      })
-      .catch((err) => {
-        if (isMounted) {
-          setError(err.message);
-        }
-      })
-      .finally(() => {
-        if (isMounted) setLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  const { data: testimonials, loading, error } = useCachedFeed(
+    'mb_cache_testimonials_v1',
+    '/api/testimonials',
+    FALLBACK_TESTIMONIALS,
+    enrichTestimonials
+  );
 
   return { testimonials, loading, error };
 }

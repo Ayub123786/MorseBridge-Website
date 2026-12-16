@@ -283,6 +283,8 @@ export default function WhatsHotSection() {
                         <img
                           src={card.image}
                           alt={card.title}
+                          loading="lazy"
+                          decoding="async"
                           style={{
                             width: '100%',
                             height: '100%',
@@ -502,6 +504,8 @@ export default function WhatsHotSection() {
                       <img
                         src="https://i.ytimg.com/vi/O1hPe9GncBQ/maxresdefault.jpg"
                         alt="Principal Plug and Play: Investors are Not ATM Machines!"
+                        loading="lazy"
+                        decoding="async"
                         style={{
                           width: '100%',
                           height: '100%',
@@ -656,6 +660,8 @@ export default function WhatsHotSection() {
                       <img
                         src={dir.image}
                         alt={dir.title}
+                        loading="lazy"
+                        decoding="async"
                         style={{
                           width: '100%',
                           height: '100%',

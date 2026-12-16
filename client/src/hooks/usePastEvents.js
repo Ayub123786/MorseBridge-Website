@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useCachedFeed } from './useCachedFeed';
 
 const FALLBACK_PAST_EVENTS = [
   {
@@ -91,39 +91,12 @@ const FALLBACK_PAST_EVENTS = [
   },
 ];
 
-import { API_BASE } from '../config/api';
-
 export function usePastEvents() {
-  const [pastEvents, setPastEvents] = useState(FALLBACK_PAST_EVENTS);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    let isMounted = true;
-    fetch(`${API_BASE}/api/past-events`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-        return res.json();
-      })
-      .then((data) => {
-        if (isMounted && Array.isArray(data) && data.length > 0) {
-          setPastEvents(data);
-          setError(null);
-        }
-      })
-      .catch((err) => {
-        if (isMounted) {
-          setError(err.message);
-        }
-      })
-      .finally(() => {
-        if (isMounted) setLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  const { data: pastEvents, loading, error } = useCachedFeed(
+    'mb_cache_past_events_v1',
+    '/api/past-events',
+    FALLBACK_PAST_EVENTS
+  );
 
   return { pastEvents, loading, error };
 }

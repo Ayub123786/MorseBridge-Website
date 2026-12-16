@@ -23,14 +23,14 @@ function AnimatedGridBackgroundComponent() {
 
     window.addEventListener('resize', handleResize);
 
-    // Particle nodes for ambient 3D field
-    const count = Math.min(35, Math.floor(width / 40));
+    // Particle nodes for ambient 3D field (capped for low CPU/GPU overhead)
+    const count = Math.min(24, Math.floor(width / 55));
     const particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
       z: Math.random() * 0.8 + 0.2, // 3D depth factor
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
       radius: Math.random() * 1.8 + 0.8,
       color: Math.random() > 0.6 ? '#A855F7' : '#EAB308',
     }));
@@ -47,12 +47,22 @@ function AnimatedGridBackgroundComponent() {
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
-    let t = 0;
-    const render = () => {
-      t += 0.005;
+    let lastFrameTime = 0;
+    const FRAME_INTERVAL_MS = 33; // ~30fps keeps ambient canvas silky with minimal CPU
+    const MAX_DIST_SQ = 120 * 120;
+
+    const render = (now = 0) => {
+      if (!prefersReducedMotion) {
+        animationFrameId = requestAnimationFrame(render);
+      }
+      if (document.hidden || (now && now - lastFrameTime < FRAME_INTERVAL_MS)) {
+        return;
+      }
+      lastFrameTime = now;
+
       // Smooth mouse lerp
-      mouseX += (targetMouseX - mouseX) * 0.05;
-      mouseY += (targetMouseY - mouseY) * 0.05;
+      mouseX += (targetMouseX - mouseX) * 0.06;
+      mouseY += (targetMouseY - mouseY) * 0.06;
 
       ctx.clearRect(0, 0, width, height);
 
@@ -79,13 +89,13 @@ function AnimatedGridBackgroundComponent() {
         ctx.globalAlpha = 0.12 * p.z;
         ctx.fill();
 
-        // Connect nearby particles with subtle dashed lines
+        // Connect nearby particles with subtle lines using squared distance
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dx = p.x - p2.x;
           const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
+          const distSq = dx * dx + dy * dy;
+          if (distSq < MAX_DIST_SQ) {
             ctx.beginPath();
             ctx.moveTo(parallaxX, parallaxY);
             ctx.lineTo(
@@ -93,7 +103,7 @@ function AnimatedGridBackgroundComponent() {
               p2.y + (mouseY - height / 2) * 0.02 * p2.z
             );
             ctx.strokeStyle = p.color;
-            ctx.globalAlpha = (1 - dist / 120) * 0.04;
+            ctx.globalAlpha = (1 - Math.sqrt(distSq) / 120) * 0.04;
             ctx.lineWidth = 0.75;
             ctx.stroke();
           }
@@ -101,10 +111,6 @@ function AnimatedGridBackgroundComponent() {
       }
 
       ctx.globalAlpha = 1.0;
-
-      if (!prefersReducedMotion) {
-        animationFrameId = requestAnimationFrame(render);
-      }
     };
 
     render();

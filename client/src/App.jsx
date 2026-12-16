@@ -1,42 +1,65 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import SignupModal from './components/SignupModal';
 import ScrollToTop from './components/ScrollToTop';
-
-// Public Pages
 import HomePage from './pages/HomePage';
-import StartupPage from './pages/StartupPage';
-import InvestorPage from './pages/InvestorPage';
-import ProductsPage from './pages/ProductsPage';
-import CFOModelPage from './pages/CFOModelPage';
-import CustomEventsPage from './pages/CustomEventsPage';
-import KnowledgeHubPage from './pages/KnowledgeHubPage';
-import StartupIntakePage from './pages/StartupIntakePage';
-import MembershipPlansPage from './pages/MembershipPlansPage';
-import BlogPostPage from './pages/BlogPostPage';
-import WhatWeDoPage from './pages/WhatWeDoPage';
-import AboutPage from './pages/AboutPage';
-import EventsPage from './pages/EventsPage';
-import BlogListPage from './pages/BlogListPage';
-import PodcastPage from './pages/PodcastPage';
-import FaqsPage from './pages/FaqsPage';
-import SignupPage from './pages/SignupPage';
-import AdminPage from './pages/AdminPage';
-import ProgramApplyPage from './pages/ProgramApplyPage';
-import RunwayPage from './pages/RunwayPage';
+
+// Lazy-loaded Route Pages (Code Splitting)
+const StartupPage = lazy(() => import('./pages/StartupPage'));
+const InvestorPage = lazy(() => import('./pages/InvestorPage'));
+const ProductsPage = lazy(() => import('./pages/ProductsPage'));
+const CFOModelPage = lazy(() => import('./pages/CFOModelPage'));
+const CustomEventsPage = lazy(() => import('./pages/CustomEventsPage'));
+const KnowledgeHubPage = lazy(() => import('./pages/KnowledgeHubPage'));
+const StartupIntakePage = lazy(() => import('./pages/StartupIntakePage'));
+const MembershipPlansPage = lazy(() => import('./pages/MembershipPlansPage'));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const EventsPage = lazy(() => import('./pages/EventsPage'));
+const FaqsPage = lazy(() => import('./pages/FaqsPage'));
+const SignupPage = lazy(() => import('./pages/SignupPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+const ProgramApplyPage = lazy(() => import('./pages/ProgramApplyPage'));
+const RunwayPage = lazy(() => import('./pages/RunwayPage'));
 
 // Auth Pages
-import { LoginPage, ResetPasswordPage, UpdatePasswordPage } from './pages/AuthPages';
+const LoginPage = lazy(() => import('./pages/AuthPages').then((m) => ({ default: m.LoginPage })));
+const ResetPasswordPage = lazy(() => import('./pages/AuthPages').then((m) => ({ default: m.ResetPasswordPage })));
+const UpdatePasswordPage = lazy(() => import('./pages/AuthPages').then((m) => ({ default: m.UpdatePasswordPage })));
 
 // Dashboard Pages
-import {
-  DashboardOverview,
-  DashboardResources,
-  DashboardGetFeatured,
-  DashboardAdvisory,
-  DashboardEvents,
-} from './pages/DashboardPages';
+const DashboardOverview = lazy(() => import('./pages/DashboardPages').then((m) => ({ default: m.DashboardOverview })));
+const DashboardResources = lazy(() => import('./pages/DashboardPages').then((m) => ({ default: m.DashboardResources })));
+const DashboardGetFeatured = lazy(() => import('./pages/DashboardPages').then((m) => ({ default: m.DashboardGetFeatured })));
+const DashboardAdvisory = lazy(() => import('./pages/DashboardPages').then((m) => ({ default: m.DashboardAdvisory })));
+const DashboardEvents = lazy(() => import('./pages/DashboardPages').then((m) => ({ default: m.DashboardEvents })));
+
+function PageLoader() {
+  return (
+    <div
+      style={{
+        minHeight: '60vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: '#A3A3B0',
+        fontSize: 14,
+      }}
+    >
+      <div
+        style={{
+          width: 28,
+          height: 28,
+          borderRadius: '50%',
+          border: '2.5px solid rgba(139, 92, 246, 0.25)',
+          borderTopColor: '#8B5CF6',
+          animation: 'spin 0.75s linear infinite',
+        }}
+      />
+    </div>
+  );
+}
 
 export function App() {
   const location = useLocation();
@@ -60,7 +83,8 @@ export function App() {
       <SignupModal isOpen={isSignupOpen && !location.pathname.startsWith('/admin')} onClose={() => setIsSignupOpen(false)} />
 
       <div style={{ flex: 1 }}>
-        <Routes>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
           {/* Main Nav Routes */}
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
@@ -114,6 +138,7 @@ export function App() {
           <Route path="/dashboard-advisory" element={<DashboardAdvisory />} />
           <Route path="/dashboard-events" element={<DashboardEvents />} />
         </Routes>
+        </Suspense>
       </div>
     </div>
   );
