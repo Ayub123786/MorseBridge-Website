@@ -193,7 +193,6 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer-link"
-                  style={{ color: '#000000', fontWeight: 600 }}
                 >
                   Schedule a Call ↗
                 </a>
@@ -204,7 +203,6 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer-link"
-                  style={{ color: '#FF6719', fontWeight: 600 }}
                 >
                   Investor Data Hub ↗
                 </a>
