@@ -150,6 +150,16 @@ const SEARCH_DATABASE = [
 
   // ── Upcoming Events & Cohorts
   {
+    id: 'page-workshops',
+    title: 'Claude-Powered PE/VC Workshops & Training',
+    description: '25 live & interactive workshops across Buy-side, Sell-side, and Hedge Funds covering Commercial DD, Financial DD, IC Memos, LBO Models, and AI Deal Workflows.',
+    category: 'Workshops',
+    badge: '25 Workshops',
+    icon: Calendar,
+    path: '/training',
+    tags: ['workshop', 'workshops', 'training', 'claude', 'pe', 'vc', 'due diligence', 'buy-side', 'sell-side', 'hedge fund', 'ic memo', 'lbo'],
+  },
+  {
     id: 'event-runway-cohort',
     title: 'Runway — Revenue in 90 Days',
     description: 'Accelerated cohort focusing on customer validation, go-to-market speed, and closing initial enterprise revenue.',

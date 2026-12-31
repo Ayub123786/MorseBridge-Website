@@ -22,6 +22,7 @@ const SignupPage = lazy(() => import('./pages/SignupPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const ProgramApplyPage = lazy(() => import('./pages/ProgramApplyPage'));
 const RunwayPage = lazy(() => import('./pages/RunwayPage'));
+const WorkshopsPage = lazy(() => import('./pages/WorkshopsPage'));
 
 // Auth Pages
 const LoginPage = lazy(() => import('./pages/AuthPages').then((m) => ({ default: m.LoginPage })));
@@ -92,6 +93,8 @@ export function App() {
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/solutions" element={<ProductsPage />} />
           <Route path="/events" element={<EventsPage />} />
+          <Route path="/training" element={<WorkshopsPage />} />
+          <Route path="/workshops" element={<WorkshopsPage />} />
           <Route path="/blog" element={<KnowledgeHubPage defaultTab="blog" />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/podcast" element={<KnowledgeHubPage defaultTab="podcast" />} />

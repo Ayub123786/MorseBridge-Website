@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { label: 'For Founders', href: '/i-am-a-startup', isExternal: false },
   { label: 'Solutions', href: '/solutions', isExternal: false },
   { label: 'Events', href: '/custom-events', isExternal: false },
+  { label: 'Workshops', href: '/training', isExternal: false },
   { label: 'Insights', href: '/the-founder-knowledge-hub', isExternal: false },
   { label: 'About', href: '/about', isExternal: false },
   { label: "FAQ's", href: '/#faqs', isExternal: false },
@@ -93,6 +94,9 @@ export default function Navbar({ onOpenSignup }) {
     if (link.href === '/custom-events') {
       return location.pathname === '/custom-events' || location.pathname === '/events';
     }
+    if (link.href === '/training') {
+      return location.pathname === '/training' || location.pathname === '/workshops';
+    }
     if (link.href === '/the-founder-knowledge-hub') {
       return (
         location.pathname === '/the-founder-knowledge-hub' ||
@@ -153,7 +157,7 @@ export default function Navbar({ onOpenSignup }) {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 16,
+                gap: 10,
                 listStyle: 'none',
                 margin: 0,
                 padding: 0,
